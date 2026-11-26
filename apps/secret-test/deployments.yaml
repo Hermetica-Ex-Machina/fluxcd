@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: secret-test
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: secret-test
+  template:
+    metadata:
+      labels:
+        app: secret-test
+    spec:
+      containers:
+        - name: shell
+          image: alpine:3.20
+          command:
+            - /bin/sh
+            - -c
+            - sleep infinity
+          volumeMounts:
+            - name: secret
+              mountPath: /secret
+              readOnly: true
+      volumes:
+        - name: secret
+          secret:
+            secretName: secret-test

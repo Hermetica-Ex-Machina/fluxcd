@@ -1,0 +1,8 @@
+# secret-test - test component: shell pod + secret, ns default.
+# Deliberately lists secrets.yaml: unlike the other components, this one
+# relies on controller-global sops decryption instead of out-of-band apply.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployments.yaml
+  - secrets.yaml
