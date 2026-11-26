@@ -5,4 +5,7 @@ creation_rules:
     encrypted_regex: ^(data|stringData)$
     key_groups:
       - age:
+          # axolotlite's key
           - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINkX5cjJNwUUy7Y0lOfv47mH1yEQRT9QyLIV6kDRXJkr axolotlite
+          # fluxcd key
+          - age1z2r0ex79hnw6dpg7anw7c6zlgmlm5ywg2k8ag6zuxjv3al47qvssgtrvxd
