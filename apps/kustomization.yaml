@@ -1,7 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - secret-test/flux-kustomization.yaml
+  - secret-test/kustomize.yaml
   # - compcon
   # - fenrir
   # - medical-diagnosis
