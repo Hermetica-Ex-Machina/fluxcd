@@ -13,6 +13,8 @@ spec:
   path: ./apps
   prune: true
   wait: true
+  decryption:
+    provider: sops
   sourceRef:
     kind: GitRepository
     name: flux-system
