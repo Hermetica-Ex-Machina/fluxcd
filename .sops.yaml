@@ -1,0 +1,8 @@
+# The .githooks/pre-commit hook rejects any commit that contains a
+# `kind: Secret` document that is not sops-encrypted.
+creation_rules:
+  - path_regex: (apps|infra)/.*/secrets\.ya?ml$
+    encrypted_regex: ^(data|stringData)$
+    key_groups:
+      - age:
+          - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINkX5cjJNwUUy7Y0lOfv47mH1yEQRT9QyLIV6kDRXJkr axolotlite

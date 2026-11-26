@@ -1,0 +1,18 @@
+#!/bin/sh
+# Refuse commits of YAML files containing unencrypted `kind: Secret`
+# documents (no sops metadata, or plaintext data/stringData values).
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+files=$(git diff --cached --name-only --diff-filter=ACM -- '*.yaml' '*.yml' || true)
+[ -z "$files" ] && exit 0
+
+echo "Checking staged YAML for unencrypted Kubernetes Secrets..."
+sh "$here/lib/check-sops.sh" $files || {
+  echo
+  echo "Commit blocked: Kubernetes Secret manifests must be sops-encrypted before commit."
+  echo "Encrypt with:  sops encrypt -i <file>"
+  echo "See .sops.yaml for the configured key groups."
+  exit 1
+}
+exit 0

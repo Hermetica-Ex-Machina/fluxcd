@@ -1,0 +1,17 @@
+#!/bin/sh
+# Double check before anything leaves the machine: scan ALL tracked YAML
+# (not just the staged ones) for unencrypted `kind: Secret` documents.
+set -u
+
+here=$(cd "$(dirname "$0")" && pwd)
+files=$(git ls-files -- '*.yaml' '*.yml' || true)
+[ -z "$files" ] && exit 0
+
+echo "Push check: scanning tracked YAML for unencrypted Kubernetes Secrets..."
+sh "$here/lib/check-sops.sh" $files || {
+  echo
+  echo "Push blocked: unencrypted Kubernetes Secret manifests found in the tree."
+  echo "Encrypt with:  sops encrypt -i <file>"
+  exit 1
+}
+exit 0
