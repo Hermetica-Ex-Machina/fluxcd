@@ -8,6 +8,7 @@ spec:
   timeout: 3m
   prune: true
   wait: true
+  path: ./apps/secret-test
   decryption:
     provider: sops
   sourceRef:
