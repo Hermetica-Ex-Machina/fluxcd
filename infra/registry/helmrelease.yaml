@@ -9,7 +9,6 @@ spec:
     kind: HelmRepository
     name: zot
   targetNamespace: registry
-  createNamespace: true
   values: |
     # TLS terminates at the internal gateway; in-cluster probes use plain
     # HTTP against port 5000.
