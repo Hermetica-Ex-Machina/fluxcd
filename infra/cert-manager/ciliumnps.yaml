@@ -11,6 +11,8 @@ spec:
         values:
           - cert-manager
           - cainjector
+          - webhook
+          - cert-manager-webhook-porkbun
   egress:
     - toPorts:
         - ports:
