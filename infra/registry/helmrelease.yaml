@@ -15,7 +15,7 @@ spec:
         namespace: flux-system
   targetNamespace: registry
   releaseName: zot
-  values: |
+  values: # must stay an inline mapping; "values: |" gets silently dropped by helm-controller
     # TLS terminates at the internal gateway; in-cluster probes use plain
     # HTTP against port 5000.
     service:
