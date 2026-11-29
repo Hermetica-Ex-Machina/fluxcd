@@ -1,0 +1,18 @@
+# cert-manager: ReferenceGrant for the wildcard cert secrets (ns certs).
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: allow-gateways-to-certs
+  namespace: certs
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    namespace: gateways
+  to:
+  - group: ''
+    kind: Secret
+    name: internal-wildcard-tls
+  - group: ''
+    kind: Secret
+    name: external-wildcard-tls

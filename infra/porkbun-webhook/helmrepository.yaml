@@ -1,0 +1,9 @@
+# porkbun-webhook - HelmRepository: porkbun webhook chart repo.
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: porkbun-webhook
+  namespace: flux-system
+spec:
+  url: https://porkbun.octabits.io
+  interval: 1h

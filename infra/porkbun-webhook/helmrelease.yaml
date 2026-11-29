@@ -1,0 +1,23 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cert-manager-webhook-porkbun
+  namespace: flux-system
+spec:
+  chart:
+    spec:
+      chart: cert-manager-webhook-porkbun
+      version: 2.0.10
+      sourceRef:
+        kind: HelmRepository
+        name: porkbun-webhook
+        namespace: flux-system
+  releaseName: cert-manager-webhook-porkbun
+  interval: 10m
+  targetNamespace: cert-manager
+  values:
+    groupName: axolotlite.com
+    rbac:
+      secretAccess:
+        secretNames: 
+        - porkbun-secret
