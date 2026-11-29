@@ -5,9 +5,17 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  chartRef:
-    kind: HelmRepository
-    name: zot
+  # HelmRelease v2 chartRef does not accept kind: HelmRepository (only
+  # OCIRepository / HelmChart / ExternalArtifact), so the repo is referenced
+  # via spec.chart.spec.sourceRef instead.
+  chart:
+    spec:
+      chart: zot
+      version: 0.1.135
+      sourceRef:
+        kind: HelmRepository
+        name: zot
+        namespace: flux-system
   targetNamespace: registry
   values: |
     # TLS terminates at the internal gateway; in-cluster probes use plain
