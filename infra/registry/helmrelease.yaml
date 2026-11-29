@@ -1,0 +1,88 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: zot
+  namespace: flux-system
+spec:
+  interval: 10m
+  chartRef:
+    kind: HelmRepository
+    name: zot
+  targetNamespace: registry
+  createNamespace: true
+  values: |
+    # TLS terminates at the internal gateway; in-cluster probes use plain
+    # HTTP against port 5000.
+    service:
+      type: ClusterIP
+
+    httproute:
+      enabled: true
+      parentRefs:
+        - name: internal-gateway
+          namespace: gateways
+          sectionName: https
+      hostnames:
+        - "registry.internal.axolotlite.com"
+
+    # mountConfig must stay true: with it false, zot runs with its default
+    # no-auth config and the accessControl below never takes effect.
+    mountConfig: true
+
+    externalSecrets:
+      - secretName: zot-htpasswd
+        mountPath: /secret
+
+    # Anonymous users can pull only. Push (and tag deletion) requires the
+    # admin user from the htpasswd secret; unknown users cannot push.
+    configFiles:
+      config.json: |-
+        {
+          "storage": {
+            "rootDirectory": "/var/lib/registry",
+            "gc": true,
+            "gcDelay": "2h",
+            "gcInterval": "1h"
+          },
+          "extensions": {
+            "search": { "enable": true },
+            "ui": { "enable": true }
+          },
+          "http": {
+            "address": "0.0.0.0",
+            "externalURL": "https://registry.internal.axolotlite.com",
+            "port": "5000",
+            "readTimeout": "3600s",
+            "writeTimeout": "3600s",
+            "auth": {
+              "failDelay": 1,
+              "htpasswd": { "path": "/secret/htpasswd" }
+            },
+            "accessControl": {
+              "repositories": {
+                "**": {
+                  "policies": [
+                    {
+                      "users": ["admin"],
+                      "actions": ["read", "create", "update", "delete"]
+                    }
+                  ],
+                  "defaultPolicy": ["read"],
+                  "anonymousPolicy": ["read"]
+                }
+              },
+              "adminPolicy": {
+                "users": ["admin"],
+                "actions": ["read", "create", "update", "delete"]
+              }
+            }
+          },
+          "log": { "level": "debug" }
+        }
+
+    persistence: true
+    pvc:
+      storage: 60Gi
+
+    nodeSelector:
+      kubernetes.io/hostname: talos-upw-y8i
