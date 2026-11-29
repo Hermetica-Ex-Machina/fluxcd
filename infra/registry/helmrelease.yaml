@@ -5,9 +5,6 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  # HelmRelease v2 chartRef does not accept kind: HelmRepository (only
-  # OCIRepository / HelmChart / ExternalArtifact), so the repo is referenced
-  # via spec.chart.spec.sourceRef instead.
   chart:
     spec:
       chart: zot
@@ -17,9 +14,6 @@ spec:
         name: zot
         namespace: flux-system
   targetNamespace: registry
-  # Without this, the default release name is "<targetNamespace>-<name>"
-  # (registry-zot), which never matches the existing "zot" release and
-  # results in a second parallel install.
   releaseName: zot
   values: |
     # TLS terminates at the internal gateway; in-cluster probes use plain
@@ -93,9 +87,6 @@ spec:
 
     persistence: true
     pvc:
-      # Use the existing 60Gi PVC (no helm.sh/release label, so it is never
-      # deleted by helm). create:false => no volumeClaimTemplates (immutable
-      # once present); name must match the claim the sts mounts.
       create: false
       name: zot-pvc-zot-0
 
