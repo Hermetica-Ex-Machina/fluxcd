@@ -18,6 +18,8 @@ spec:
         - ports:
             - port: "6443"
               protocol: TCP
+            - port: "443"
+              protocol: TCP
       toEntities:
         - kube-apiserver
 ---
@@ -37,20 +39,17 @@ spec:
         - ports:
             - port: "443"
               protocol: TCP
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: webhook-api-ingress
-  namespace: cert-manager
-spec:
-  endpointSelector:
-    matchLabels:
-      app.kubernetes.io/name: webhook
-  ingress:
-    - fromEntities:
-        - kube-apiserver
-      toPorts:
-        - ports:
-            - port: "10250"
-              protocol: TCP
+# Kube API Already can reach all pods in the cluster
+# ---
+# apiVersion: cilium.io/v2
+# kind: CiliumNetworkPolicy
+# metadata:
+#   name: webhook-api-ingress
+#   namespace: cert-manager
+# spec:
+#   endpointSelector:
+#     matchLabels:
+#       app.kubernetes.io/name: webhook
+#   ingress:
+#     - fromEntities:
+#         - kube-apiserver
