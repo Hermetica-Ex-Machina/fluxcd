@@ -2,7 +2,7 @@ apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
   name: cert-manager-webhook-porkbun
-  namespace: flux-system
+  namespace: cert-manager
 spec:
   chart:
     spec:
