@@ -46,8 +46,8 @@ spec:
           "storage": {
             "rootDirectory": "/var/lib/registry",
             "gc": true,
-            "gcDelay": "2h",
-            "gcInterval": "1h"
+            "gcDelay": "4h",
+            "gcInterval": "2h"
           },
           "extensions": {
             "search": { "enable": true },
@@ -58,8 +58,8 @@ spec:
             "externalURL": "https://registry.internal.axolotlite.com",
             "port": "5000",
             "compat": ["docker2s2"],
-            "readTimeout": "3600s",
-            "writeTimeout": "3600s",
+            "readTimeout": "10800s",
+            "writeTimeout": "10800s",
             "auth": {
               "failDelay": 1,
               "htpasswd": { "path": "/secret/htpasswd" }
