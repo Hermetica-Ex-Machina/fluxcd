@@ -57,6 +57,7 @@ spec:
             "address": "0.0.0.0",
             "externalURL": "https://registry.internal.axolotlite.com",
             "port": "5000",
+            "compat": ["docker2s2"],
             "readTimeout": "3600s",
             "writeTimeout": "3600s",
             "auth": {
