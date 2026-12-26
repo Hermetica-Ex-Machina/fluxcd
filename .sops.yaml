@@ -11,3 +11,12 @@ creation_rules:
     age:
     - *axolotlite
     - *flux
+  - path_regex: (talos)/.*/secrets.ya?ml$
+    age:
+    - *axolotlite
+    - *flux
+  - path_regex: (talos)/.*\.ya?ml$
+    encrypted_regex: ^(?i)(ca|crt|cert|key|secret|token|privateKey|presharedKey|publicKey|bootstraptoken|secretboxencryptionsecret)$
+    age:
+    - *axolotlite
+    - *flux

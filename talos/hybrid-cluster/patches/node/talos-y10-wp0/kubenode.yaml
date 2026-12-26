@@ -1,0 +1,12 @@
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+nodeIP:
+    validSubnets:
+        - 10.10.0.0/24
+labels:
+    piraeus.io/enabled: "true"
+    piraeus.io/rotational-storage: "true"
+    topology.kubernetes.io/zone: b
+    type: prem
+    zone.gateway: b
+    zone.name: rogitson

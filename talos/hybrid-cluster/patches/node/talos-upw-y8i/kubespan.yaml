@@ -1,0 +1,13 @@
+apiVersion: v1alpha1
+kind: KubeSpanConfig
+enabled: true
+advertiseKubernetesNetworks: false
+harvestExtraEndpoints: false
+filters:
+    endpoints:
+        - 0.0.0.0/0
+        - ::/0
+        - '!10.10.0.0/16'
+    excludeAdvertisedNetworks:
+        - 192.168.1.1/24
+        - 10.10.0.0/16

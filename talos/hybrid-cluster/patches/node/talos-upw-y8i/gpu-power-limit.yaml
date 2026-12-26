@@ -1,0 +1,39 @@
+apiVersion: v1alpha1
+kind: KubeStaticPodConfig
+name: powerlimiter-rtx-3090
+pod:
+    apiVersion: v1
+    kind: Pod
+    metadata:
+        labels:
+            app: gpu-power-limit
+        name: gpu-power-limit
+        namespace: gpu-operator
+    spec:
+        containers:
+            - args:
+                - --id
+                - 00000000:01:00.0,00000000:02:00.0
+                - --power-limit=285
+              command:
+                - /usr/local/bin/nvidia-smi
+              image: debian:12-slim
+              imagePullPolicy: IfNotPresent
+              name: set-power
+              securityContext:
+                privileged: true
+              volumeMounts:
+                - mountPath: /dev
+                  name: dev
+                - mountPath: /usr/
+                  name: nvidia
+        restartPolicy: Never
+        volumes:
+            - hostPath:
+                path: /dev
+                type: Directory
+              name: dev
+            - hostPath:
+                path: /usr/
+                type: Directory
+              name: nvidia

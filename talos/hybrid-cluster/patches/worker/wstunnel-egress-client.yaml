@@ -1,0 +1,29 @@
+apiVersion: v1alpha1
+kind: KubeStaticPodConfig
+name: egress-tunnel
+pod:
+    apiVersion: v1
+    kind: Pod
+    metadata:
+        labels:
+            workload: tunnel
+        name: egress-tunnel
+        namespace: kube-system
+    spec:
+        containers:
+            - command:
+                - /bin/sh
+                - -c
+                - exec /home/app/wstunnel client --http-upgrade-path-prefix '${WSTUNNEL_EGRESS_PREFIX}' --socket-so-mark 32 -L 'udp://51821:127.0.0.1:51820?timeout_sec=0' wss://k8s.axolotlite.com:51820
+              env:
+                - name: RUST_LOG
+                  value: DEBUG
+              image: ghcr.io/erebe/wstunnel:v10.1.9
+              name: wstunnels
+              securityContext:
+                capabilities:
+                    add:
+                        - NET_ADMIN
+                runAsUser: 0
+        hostNetwork: true
+        restartPolicy: Always

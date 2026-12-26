@@ -1,0 +1,136 @@
+apiVersion: config.talstomize.dev/v1alpha1
+kind: Talstomize
+
+clusterName: hybrid-cluster
+controlPlaneEndpoint: https://10.10.0.1:6443
+
+# Bundle extracted from the running cluster. Commit it sops-encrypted:
+#   sops --encrypt --in-place talos-secrets.yaml
+# talstomize decrypts automatically when sops is on PATH.
+secrets: ./secrets.yaml
+
+# Config style follows the newest node; all nodes run v1.14.5.
+talosVersion: v1.14.5
+kubernetesVersion: v1.36.4
+
+additionalSubjectAltNames:
+    - k8s.axolotlite.com
+    - https://10.10.0.1:6443
+
+nodes:
+    controlplane-vm-h1:
+        ip: 10.10.0.1
+        kind: controlplane
+        installer:
+            schematic:
+                customization:
+                    extraKernelArgs:
+                        - talos.platform=nocloud
+        patches:
+            - ./patches/node/controlplane-vm-h1/install.yaml
+            - ./patches/node/controlplane-vm-h1/network.yaml
+            - ./patches/node/controlplane-vm-h1/wireguard.yaml
+            - ./patches/node/controlplane-vm-h1/kubespan.yaml
+            - ./patches/node/controlplane-vm-h1/kubenode.yaml
+            - ./patches/node/controlplane-vm-h1/wstunnel-egress-server.yaml
+    talos-nd6-u72:
+        ip: 10.10.0.2
+        kind: worker
+        installer:
+            schematic:
+                customization:
+                    systemExtensions:
+                        officialExtensions:
+                            - siderolabs/drbd
+                            - siderolabs/intel-ucode
+                            - siderolabs/iscsi-tools
+                            - siderolabs/util-linux-tools
+                            - siderolabs/zfs
+        patches:
+            - ./patches/node/talos-nd6-u72/install.yaml
+            - ./patches/node/talos-nd6-u72/network.yaml
+            - ./patches/node/talos-nd6-u72/wireguard.yaml
+            - ./patches/node/talos-nd6-u72/kubespan.yaml
+            - ./patches/node/talos-nd6-u72/kubenode.yaml
+            - ./patches/node/talos-nd6-u72/wstunnel-ingress-server.yaml
+    talos-y10-wp0:
+        ip: 10.10.0.3
+        kind: worker
+        installer:
+            schematic:
+                customization:
+                    systemExtensions:
+                        officialExtensions:
+                            - siderolabs/amd-ucode
+                            - siderolabs/drbd
+                            - siderolabs/iscsi-tools
+                            - siderolabs/util-linux-tools
+                            - siderolabs/zfs
+        patches:
+            - ./patches/node/talos-y10-wp0/install.yaml
+            - ./patches/node/talos-y10-wp0/network.yaml
+            - ./patches/node/talos-y10-wp0/wireguard.yaml
+            - ./patches/node/talos-y10-wp0/kubespan.yaml
+            - ./patches/node/talos-y10-wp0/kubenode.yaml
+    talos-u4x-fce:
+        ip: 10.10.0.4
+        kind: worker
+        installer:
+            schematic:
+                customization:
+                    systemExtensions:
+                        officialExtensions:
+                            - siderolabs/amd-ucode
+                            - siderolabs/drbd
+                            - siderolabs/iscsi-tools
+                            - siderolabs/util-linux-tools
+                            - siderolabs/zfs
+        patches:
+            - ./patches/node/talos-u4x-fce/install.yaml
+            - ./patches/node/talos-u4x-fce/network.yaml
+            - ./patches/node/talos-u4x-fce/wireguard.yaml
+            - ./patches/node/talos-u4x-fce/kubespan.yaml
+            - ./patches/node/talos-u4x-fce/kubenode.yaml
+    talos-upw-y8i:
+        ip: 10.10.1.2
+        kind: worker
+        installer:
+            schematic:
+                customization:
+                    systemExtensions:
+                        officialExtensions:
+                            - siderolabs/amd-ucode
+                            - siderolabs/drbd
+                            - siderolabs/iscsi-tools
+                            - siderolabs/nonfree-kmod-nvidia-lts
+                            - siderolabs/nvidia-container-toolkit-lts
+                            - siderolabs/uinput
+                            - siderolabs/util-linux-tools
+                            - siderolabs/zfs
+        patches:
+            - ./patches/node/talos-upw-y8i/install.yaml
+            - ./patches/node/talos-upw-y8i/network.yaml
+            - ./patches/node/talos-upw-y8i/wireguard.yaml
+            - ./patches/node/talos-upw-y8i/kubespan.yaml
+            - ./patches/node/talos-upw-y8i/kubenode.yaml
+            - ./patches/node/talos-upw-y8i/lvm.yaml
+            - ./patches/node/talos-upw-y8i/gpu-power-limit.yaml
+            - ./patches/node/talos-upw-y8i/kmods-nvidia.yaml
+
+# Applied to every node.
+patches:
+    - ./patches/cluster/features.yaml
+    - ./patches/cluster/disable-generated-defaults.yaml
+
+# Applied to every controlplane, before node patches.
+controlplanePatches:
+    - ./patches/controlplane/kubelet.yaml
+    - ./patches/controlplane/apiserver-policy.yaml
+
+# Applied to every worker, before node patches.
+workerPatches:
+    - ./patches/worker/kubelet.yaml
+    - ./patches/worker/wstunnel-egress-client.yaml
+    - ./patches/worker/kmods-piraeus-storage.yaml
+    - ./patches/worker/kmods-vfio.yaml
+    - ./patches/worker/kmods-openvswitch.yaml

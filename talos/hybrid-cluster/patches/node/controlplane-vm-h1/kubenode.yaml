@@ -1,0 +1,13 @@
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+nodeIP:
+    validSubnets:
+        - 10.10.0.0/24
+labels:
+    cloud-provider: hetzner
+    component: gateway-api
+    node-role.kubernetes.io/control-plane: ""
+    role: controlplane
+    type: cloud
+taints:
+    node-role.kubernetes.io/control-plane: NoSchedule

@@ -1,0 +1,13 @@
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+nodeIP:
+    validSubnets:
+        - 10.10.0.0/22
+labels:
+    gaming: "true"
+    gpu: "true"
+    nvidia-gpu: "true"
+    piraeus.io/enabled: "true"
+    piraeus.io/rotational-storage: "true"
+    topology.kubernetes.io/zone: a
+    type: prem

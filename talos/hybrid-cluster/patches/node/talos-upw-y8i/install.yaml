@@ -1,0 +1,7 @@
+apiVersion: v1alpha1
+kind: UnattendedInstallConfig
+installer:
+provisioning:
+    diskSelector:
+        match: disk.wwid == "nvme.1e4b-3330313737373835343530-48532d5353442d574156452850292035313247-00000001"
+    wipe: true

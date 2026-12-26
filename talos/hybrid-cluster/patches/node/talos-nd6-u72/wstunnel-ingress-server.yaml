@@ -1,0 +1,24 @@
+apiVersion: v1alpha1
+kind: KubeStaticPodConfig
+name: ingress-wstunnel
+pod:
+    apiVersion: v1
+    kind: Pod
+    metadata:
+        labels:
+            workload: tunnel
+        name: ingress-tunnel
+        namespace: kube-system
+    spec:
+        containers:
+            - command:
+                - /bin/sh
+                - -c
+                - exec /home/app/wstunnel server --restrict-http-upgrade-path-prefix '${WSTUNNEL_INGRESS_PREFIX}' --restrict-to 127.0.0.1:51820 --restrict-to 127.0.0.1:47820 wss://0.0.0.0:47821
+              env:
+                - name: RUST_LOG
+                  value: DEBUG
+              image: ghcr.io/erebe/wstunnel:v10.1.9
+              name: wstunnels
+        hostNetwork: true
+        restartPolicy: Always

@@ -1,0 +1,12 @@
+apiVersion: v1alpha1
+kind: KubeNodeConfig
+nodeIP:
+    validSubnets:
+        - 10.10.0.0/24
+labels:
+    piraeus.io/diskless: "true"
+    piraeus.io/enabled: "true"
+    topology.kubernetes.io/zone: a
+    type: prem
+    zone.gateway: a
+    zone.name: archild

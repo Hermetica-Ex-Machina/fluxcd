@@ -1,0 +1,9 @@
+apiVersion: v1alpha1
+kind: LinkAliasConfig
+name: eth0
+selector:
+    match: "true"
+---
+apiVersion: v1alpha1
+kind: DHCPv4Config
+name: eth0

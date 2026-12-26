@@ -1,0 +1,10 @@
+apiVersion: v1alpha1
+kind: ResolverConfig
+nameservers:
+    - address: 8.8.8.8
+    - address: 1.1.1.1
+    - address: 9.9.9.9
+---
+apiVersion: v1alpha1
+kind: DHCPv4Config
+name: eno1
