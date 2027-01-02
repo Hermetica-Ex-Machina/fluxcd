@@ -8,3 +8,5 @@ labels:
     piraeus.io/rotational-storage: "true"
     topology.kubernetes.io/zone: c
     type: prem
+    zone.gateway: c
+    zone.name: kxdragon
